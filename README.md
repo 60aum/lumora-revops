@@ -218,12 +218,15 @@ lumora/
 └── docs/
     ├── lumora-documentacao-completa.docx
     └── screenshots/
-        └── [adicionar os 4 prints do dashboard aqui]
+        └── pagina-1-visao-executiva.png
+        ├── pagina-2-pipeline-e-funil.png
+        ├── pagina-3-base-de-clientes.png
+        └── pagina-4-lead-scoring.png
 ```
 
 ---
 
 ## Contato
-
-`[ajustar: LinkedIn, e-mail, ou outro canal de contato]`
+E-mail:joaaovitorr018@gmail.com
+Linkedin: www.linkedin.com/in/joaorevops
 
