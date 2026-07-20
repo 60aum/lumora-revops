@@ -154,7 +154,12 @@ Quatro páginas, conectadas em tempo real ao BigQuery — qualquer atualização
 3. **Base de Clientes** — distribuição de Health Score, ranking por risco
 4. **Lead Scoring** — priorização de leads ativos (já com a correção do item 7 da auditoria)
 
-`[ajustar: inserir screenshots das 4 páginas aqui, ex: ![Visão Executiva](docs/screenshots/pagina-1.png)]`
+![Visão Executiva](docs/screenshots/pagina-1-visao-executiva.png)
+![Pipeline e Funil](docs/screenshots/pagina-2-pipeline-e-funil.png)
+![Base de Clientes](docs/screenshots/pagina-3-base-de-clientes.png)
+![Lead Scoring](docs/screenshots/pagina-4-lead-scoring.png)
+
+> As imagens acima só aparecem depois que os 4 arquivos de print forem enviados para `docs/screenshots/` com exatamente esses nomes. Até lá, o GitHub mostra um ícone de imagem quebrada nesse trecho — é esperado.
 
 ---
 
@@ -218,7 +223,7 @@ lumora/
 └── docs/
     ├── lumora-documentacao-completa.docx
     └── screenshots/
-        └── pagina-1-visao-executiva.png
+        ├── pagina-1-visao-executiva.png
         ├── pagina-2-pipeline-e-funil.png
         ├── pagina-3-base-de-clientes.png
         └── pagina-4-lead-scoring.png
@@ -227,6 +232,6 @@ lumora/
 ---
 
 ## Contato
-E-mail:joaaovitorr018@gmail.com
-Linkedin: www.linkedin.com/in/joaorevops
 
+E-mail: joaaovitorr018@gmail.com
+LinkedIn: [linkedin.com/in/joaorevops](https://www.linkedin.com/in/joaorevops)
