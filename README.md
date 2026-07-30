@@ -23,6 +23,7 @@ O dado é 100% simulado (a Lumora não existe) — mas foi tratado com o mesmo p
 - [O Dataset](#o-dataset)
 - [O que foi construído](#o-que-foi-construído)
 - [Auditoria de dados — o que realmente importa aqui](#auditoria-de-dados--o-que-realmente-importa-aqui)
+- [Salesforce — CRM Real](#salesforce--crm-real)
 - [Dashboard executivo](#dashboard-executivo)
 - [Resultados finais](#resultados-finais)
 - [Lições e checklist preventivo](#lições-e-checklist-preventivo)
@@ -142,6 +143,29 @@ A correção removeu qualquer campo pós-conversão do pilar de fit, excluiu cli
 **Resultado pós-correção:** 96 leads em prioridade máxima (27,4%) · 193 em nutrição ativa · 61 frios.
 
 </details>
+
+---
+
+## Salesforce — CRM Real
+
+Além do Data Warehouse em BigQuery, o mesmo modelo de dados foi replicado em um ambiente de CRM real — Salesforce Developer Edition (gratuito) — para demonstrar competência na ferramenta mais comum do mercado de RevOps: modelagem de objetos, importação de dados, automação declarativa e diagnóstico de bugs de integração.
+
+**Modelo de dados implementado:**
+
+| Objeto | Tipo | Espelha |
+|---|---|---|
+| `Account` | Padrão | `clientes` — com campos customizados e 2 campos Roll-Up Summary calculados a partir das apólices relacionadas |
+| `Contact` | Padrão | O decisor de cada cliente |
+| `Opportunity` | Padrão, estágios customizados | `leads` — pipeline com estágios Lead Qualificação → MQL → SQL → Fechado Ganho / Fechado Perdido |
+| `Apolice_de_Seguro__c` | Customizado | `apolices_seguro` — em relação de **Master-Detail** com Account (não Lookup), decisão deliberada para habilitar os campos de Roll-Up Summary |
+
+**Volume importado:** 200 Accounts · 200 Contacts · 550 Opportunities · 75 Apólices
+
+**Bug encontrado na importação:** uma incompatibilidade de locale (a org está em pt-BR; o Data Import Wizard nativo interpretou o separador decimal incorretamente) multiplicou por 100 os valores monetários de `Account` e `Apolice_de_Seguro__c`. Identificado comparando o campo `Amount` de uma Opportunity já fechada com o `Valor_Contrato__c` da Account correspondente — a mesma régua de auditoria aplicada ao resto do projeto. Corrigido em massa via script Apex (Execute Anonymous).
+
+**Automação testada:** um Record-Triggered Flow que atualiza `Account.Status_do_Cliente__c` para "Ativo" sempre que uma Opportunity muda de estágio para "Fechado Ganho" — testado forçando a transição em um registro real e confirmando a atualização automática, sem edição manual.
+
+Script Apex reconstruído, especificação completa do Flow, e SOQL de diagnóstico: [`sql/07_salesforce/`](./sql/07_salesforce/)
 
 ---
 
